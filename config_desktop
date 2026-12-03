@@ -703,10 +703,17 @@ bindsym $mod+$mod2+Shift+Right exec --no-startup-id mpc seek +30
 #bindsym $mod+XF86WakeUp+Left   exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@   -1%   && $refresh_i3status
 #these two are from xbindkeys
 
-bindsym $mod2+Control+Up     exec mpc toggle
-bindsym $mod2+Control+Down   exec mpc stop
-bindsym $mod2+Control+Right  exec mpc next
-bindsym $mod2+Control+Left   exec mpc prev
+
+
+
+bindsym XF86AudioPlay exec "$HOME/.config/hypr/scripts/youtube_music_controller.sh" video play-pause
+bindsym XF86AudioNext exec "$HOME/.config/hypr/scripts/youtube_music_controller.sh" video next
+bindsym XF86AudioPrev exec "$HOME/.config/hypr/scripts/youtube_music_controller.sh" video previous
+
+bindsym $mod2+Control+Up     exec "$HOME/.config/hypr/scripts/youtube_music_controller.sh" music play-pause
+bindsym $mod2+Control+Down   exec "$HOME/.config/hypr/scripts/youtube_music_controller.sh" music stop
+bindsym $mod2+Control+Right  exec "$HOME/.config/hypr/scripts/youtube_music_controller.sh" music next
+bindsym $mod2+Control+Left   exec "$HOME/.config/hypr/scripts/youtube_music_controller.sh" music previous
 
 bindsym $mod2+Control+comma  exec mpc random
 bindsym $mod2+Control+period exec mpc single
@@ -716,6 +723,7 @@ bindsym $mod+Control+Up     exec mpc toggle
 bindsym $mod+Control+Down   exec mpc stop
 bindsym $mod+Control+Right  exec mpc next
 bindsym $mod+Control+Left   exec mpc prev
+
 
 bindsym $mod+Control+comma  exec mpc random
 bindsym $mod+Control+period exec mpc repeat
@@ -796,10 +804,6 @@ bindsym $mod2+Shift+Prior exec "mpc volume +5"
 
 
 #Playerctl
-
-bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
-bindsym XF86AudioNext exec --no-startup-id playerctl next
-bindsym XF86AudioPrev exec --no-startup-id playerctl previous
 
 
 bindsym $mod+Shift+m  exec --no-startup-id $terminal -e tmux new-session -s Music 'ncmpcpp'
